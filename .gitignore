@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Rendered from the example scripts
+skills/paper-figure/examples/*.svg
+skills/paper-figure/examples/*.drawio
+skills/paper-figure/examples/*.html
+*.svg.png
+*.drawio.png
+
+# Local agent state
+.agents/
+.claude/
+.DS_Store

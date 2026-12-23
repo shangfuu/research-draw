@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "paper-figure",
+  "version": "0.1.0",
+  "description": "Draw top-conference style method figures from a paper or code, and turn a rough research idea into a picture you can discuss. Outputs SVG and editable draw.io.",
+  "author": {
+    "name": "shangfuu"
+  },
+  "homepage": "https://github.com/shangfuu/research-draw",
+  "repository": "https://github.com/shangfuu/research-draw",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "figure",
+    "architecture-diagram",
+    "drawio",
+    "svg"
+  ]
+}

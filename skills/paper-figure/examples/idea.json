@@ -1,0 +1,16 @@
+{
+  "lang": "en",
+  "title": "Remember first, look again only when unsure",
+  "summary": "To answer questions about a long video, the model reads a small memory of key moments. It goes back to the video only when the memory is not enough.",
+  "figures": [{"svg": "idea.svg", "caption": "The kitchen video, the question and the memory entries are illustrative."}],
+  "points": [
+    {"id": 1, "kind": "filled", "title": "How are key moments picked?", "why": "The description says to keep key moments but not how to find them. The memory is built before the question arrives.",
+     "options": [{"label": "A fixed pretrained scorer", "effect": "No training, but it may drop details the question needs"}, {"label": "Learned from question answering", "effect": "Fits the task and needs training data"}], "drawn": 0},
+    {"id": 2, "kind": "open", "title": "How does the model know it is unsure?", "why": "The saving in compute depends on this decision being right.",
+     "options": [{"label": "Answer probability below a threshold", "effect": "Simple, but language models are often confidently wrong"}, {"label": "A small trained checker", "effect": "Can be calibrated, adds one more part to train"}, {"label": "Ask the model whether the memory is enough", "effect": "No extra part, costs one more pass"}]},
+    {"id": 3, "kind": "open", "title": "What does it look at the second time?", "why": "Reading the whole video again would cancel the benefit.",
+     "options": [{"label": "Only the time around the closest memory entry", "effect": "Cheap, fails if that moment was never stored"}, {"label": "A coarse pass, then the best segment", "effect": "More robust, costs more"}]}
+  ],
+  "bet": "Most questions can be answered from a small memory, and the model can tell which ones cannot.",
+  "test": "Measure accuracy with memory only, then check whether the unsure signal separates the wrong answers from the right ones."
+}

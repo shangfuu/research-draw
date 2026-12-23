@@ -1,0 +1,14 @@
+{
+  "name": "paper-figure",
+  "description": "Draw top-conference style method figures from a paper or code, and turn a rough research idea into a picture you can discuss. Outputs SVG and editable draw.io.",
+  "owner": {
+    "name": "shangfuu"
+  },
+  "plugins": [
+    {
+      "name": "paper-figure",
+      "source": "./",
+      "description": "Draw top-conference style method figures from a paper or code, and turn a rough research idea into a picture you can discuss. Outputs SVG and editable draw.io."
+    }
+  ]
+}

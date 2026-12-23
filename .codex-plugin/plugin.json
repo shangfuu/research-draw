@@ -1,0 +1,36 @@
+{
+  "name": "paper-figure",
+  "version": "0.1.0",
+  "description": "Draw top-conference style method figures from a paper or code, and turn a rough research idea into a picture you can discuss. Outputs SVG and editable draw.io.",
+  "author": {
+    "name": "shangfuu"
+  },
+  "homepage": "https://github.com/shangfuu/research-draw",
+  "repository": "https://github.com/shangfuu/research-draw",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "figure",
+    "architecture-diagram",
+    "drawio",
+    "svg"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Figure",
+    "shortDescription": "Method figures and idea sketches",
+    "longDescription": "Draw top-conference style method figures from a paper or code, and turn a rough research idea into a picture you can discuss. Outputs SVG and editable draw.io.",
+    "developerName": "shangfuu",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Execute"
+    ],
+    "websiteURL": "https://github.com/shangfuu/research-draw",
+    "defaultPrompt": [
+      "Draw the main architecture figure for this paper.",
+      "Sketch my idea so I can discuss it with my advisor."
+    ]
+  }
+}
