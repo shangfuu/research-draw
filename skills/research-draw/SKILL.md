@@ -1,9 +1,9 @@
 ---
-name: paper-figure
+name: research-draw
 description: Draw publication-quality architecture, pipeline and method figures in the visual style of recent top-conference papers (CVPR, ICCV, ECCV, NeurIPS, ICML, ICLR, ACL, EMNLP, Interspeech) as SVG plus editable draw.io, and turn a rough research idea described in a prompt into a picture people can discuss. Use whenever the user wants a model diagram, framework or overview figure, "Figure 2", 架構圖, 方法圖, 流程圖 for a paper, wants to visualise a network from code or paper text, wants a diagram to look more like a top conference or less AI-generated, or asks for a drawio version. Also use when the user describes a method idea and wants to see it, sketch it, compare variants or talk it through with an advisor or coauthor, 把想法畫出來, 想法可視化, 討論用的圖, even if they do not say "figure". Not for data charts or result plots.
 ---
 
-# Paper Figure
+# Research Draw
 
 Pick the job from what the user has, then read its guide in full before drawing.
 

@@ -4,9 +4,9 @@ __pycache__/
 .venv/
 
 # Rendered from the example scripts
-skills/paper-figure/examples/*.svg
-skills/paper-figure/examples/*.drawio
-skills/paper-figure/examples/*.html
+skills/research-draw/examples/*.svg
+skills/research-draw/examples/*.drawio
+skills/research-draw/examples/*.html
 *.svg.png
 *.drawio.png
 
@@ -14,3 +14,6 @@ skills/paper-figure/examples/*.html
 .agents/
 .claude/
 .DS_Store
+
+# Video project and renders
+brag-output*/

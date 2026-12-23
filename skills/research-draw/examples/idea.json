@@ -1,0 +1,16 @@
+{
+  "lang": "en",
+  "title": "Dream first, move once",
+  "summary": "Before a robot moves, it imagines a few possible futures. It acts only on one that ends well.",
+  "figures": [{"svg": "idea.svg", "caption": "The task, the three futures and their verdicts are illustrative."}],
+  "points": [
+    {"id": 1, "kind": "open", "title": "What does the imagining?", "why": "This decides how real the futures look and how long the robot has to wait.",
+     "options": [{"label": "A video generation model", "effect": "Works from one camera picture, but may break physics"}, {"label": "A physics simulator", "effect": "Physically consistent, but needs a 3D model of the scene"}, {"label": "A learned model in feature space", "effect": "Fast, but people cannot look at the futures"}]},
+    {"id": 2, "kind": "open", "title": "Who decides that a future ends well?", "why": "A wrong verdict sends the robot into a bad plan with full confidence.",
+     "options": [{"label": "A vision-language model compares the last frame with the instruction", "effect": "No new training, may miss small errors such as a slight tilt"}, {"label": "A success classifier trained on robot data", "effect": "More precise, tied to the tasks it has seen"}]},
+    {"id": 3, "kind": "filled", "title": "What if no future ends well?", "why": "The description does not cover this case. The robot must not simply pick the least bad one.",
+     "options": [{"label": "Imagine again with different actions", "effect": "Often enough, but needs a limit on the number of tries"}, {"label": "Stop and ask a person", "effect": "Safe, but less autonomous"}]}
+  ],
+  "bet": "Imagined futures are accurate enough that a plan that fails in imagination also fails in reality.",
+  "test": "Record 100 real attempts, imagine each one beforehand, and check how often the imagined ending matches the real one."
+}

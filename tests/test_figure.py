@@ -1,5 +1,3 @@
-import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -7,7 +5,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parents[1] / "skills" / "paper-figure"
+SKILL = Path(__file__).resolve().parents[1] / "skills" / "research-draw"
 sys.path.insert(0, str(SKILL / "scripts"))
 from figlib import Figure, runs
 
@@ -47,11 +45,10 @@ class FigureTest(unittest.TestCase):
         self.assertEqual(warnings(380), [])
 
     def test_example_builds_from_another_directory(self):
-        script = shutil.copy(SKILL / "examples" / "figure.py", self.dir.name)
-        env = {**os.environ, "PYTHONPATH": str(SKILL / "scripts")}
-        subprocess.run([sys.executable, script], cwd=self.dir.name, env=env, check=True, capture_output=True)
+        script = SKILL / "examples" / "figure.py"
+        subprocess.run([sys.executable, str(script)], cwd=self.dir.name, check=True, capture_output=True)
         svg, drawio = self.load()
-        self.assertIn("Retrieval", "".join(svg.itertext()))
+        self.assertIn("Gaussian head", "".join(svg.itertext()))
         self.assertGreater(len(list(drawio.iter("mxCell"))), 20)
 
     def test_chinese_labels_are_measured_one_em_wide(self):

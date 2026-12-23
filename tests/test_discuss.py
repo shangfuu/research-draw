@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parents[1] / "skills" / "paper-figure"
+SKILL = Path(__file__).resolve().parents[1] / "skills" / "research-draw"
 sys.path.insert(0, str(SKILL / "scripts"))
 from discuss import build
 
@@ -16,10 +16,8 @@ class DiscussTest(unittest.TestCase):
     def setUpClass(cls):
         cls.dir = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.dir.cleanup)
-        env = {"PYTHONPATH": str(SKILL / "scripts")}
-        script = Path(cls.dir.name) / "idea.py"
-        script.write_text((SKILL / "examples" / "idea.py").read_text(encoding="utf-8"), encoding="utf-8")
-        subprocess.run([sys.executable, str(script)], cwd=cls.dir.name, env=env, check=True, capture_output=True)
+        script = SKILL / "examples" / "idea.py"
+        subprocess.run([sys.executable, str(script)], cwd=cls.dir.name, check=True, capture_output=True)
         cls.example = json.loads((SKILL / "examples" / "idea.json").read_text(encoding="utf-8"))
 
     def setUp(self):
