@@ -51,6 +51,34 @@ class FigureTest(unittest.TestCase):
         self.assertIn("Gaussian head", "".join(svg.itertext()))
         self.assertGreater(len(list(drawio.iter("mxCell"))), 20)
 
+    def test_teaser_example_has_no_module_boxes(self):
+        script = SKILL / "examples" / "teaser.py"
+        subprocess.run([sys.executable, str(script)], cwd=self.dir.name, check=True, capture_output=True)
+        root = ET.parse(Path(self.dir.name) / "teaser.svg").getroot()
+        self.assertIn("One photo", "".join(root.itertext()))
+        self.assertGreaterEqual(sum(e.tag.endswith("}image") for e in root.iter()), 5)
+
+    def test_contrast_example_builds_without_warnings(self):
+        script = SKILL / "examples" / "teaser_contrast.py"
+        run = subprocess.run([sys.executable, str(script)], cwd=self.dir.name, check=True, capture_output=True, text=True)
+        self.assertIn("0 warnings", run.stdout)
+
+    def test_text_partly_on_a_cut_out_picture_is_reported(self):
+        from PIL import Image
+        from figlib import png
+        cut = Image.new("RGBA", (200, 200))
+        cut.paste((200, 30, 30, 255), (0, 0, 200, 100))         # only the top half shows something
+
+        def warnings(y):
+            fig = Figure(600, 400)
+            fig.node("p-img", 100, 50, 300, 300, img=png(cut))
+            fig.text("t", 100, y, 300, 40, "A caption", 30)
+            return [w for w in fig.check() if w.startswith("COVER")]
+
+        self.assertTrue(warnings(180))
+        self.assertEqual(warnings(80), [])
+        self.assertEqual(warnings(280), [])
+
     def test_chinese_labels_are_measured_one_em_wide(self):
         self.assertAlmostEqual(Figure(100, 100).measure("更新方式", 20)[0], 80)
 

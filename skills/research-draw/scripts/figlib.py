@@ -141,7 +141,7 @@ class Figure:
         if stroke and fill != 'none' or stroke and kind: border = stroke
         else: border = edge0
         stroke = border
-        self.box[i] = (x, y, w, h); self.meta[i] = dict(taper=taper, s=s, size=size, bold=bold, italic=italic, rot=rot, bare=not kind and img is None, align=align, shape=shape)
+        self.box[i] = (x, y, w, h); self.meta[i] = dict(taper=taper, img=img, s=s, size=size, bold=bold, italic=italic, rot=rot, bare=not kind and img is None, align=align, shape=shape)
         d = ' stroke-dasharray="7 5"' if dash else ''
         common = f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{d}' + (' filter="url(#sh)"' if shadow else ''); r = 0
         if img is not None:
@@ -373,6 +373,15 @@ class Figure:
                 for j, q in B.items():
                     if j in (i, 'canvas') or j.endswith('-img') or self.meta[j]['bare'] or inside(t, q, -3) or not hit(t, q, -3) or hit(t, q, 2): continue
                     c = (t[0]+t[2]/2, t[1]+t[3]*.5); out.append(f'NEAR   text {i} touches {j}')
+        for j, q in B.items():                                        # text half on, half off what a cut-out picture shows
+            near = [(i, t) for i, t in ink.items() if self.meta[i]['bare'] and hit(t, q)] if self.meta[j].get('img') else []
+            if not near: continue
+            im = Image.open(io.BytesIO(base64.b64decode(self.meta[j]['img'])))
+            if im.mode != 'RGBA': continue
+            al = im.getchannel('A'); sx, sy = im.width/q[2], im.height/q[3]
+            for i, t in near:
+                c = al.crop([round(v) for v in ((t[0]-q[0])*sx, (t[1]-q[1])*sy, (t[0]+t[2]-q[0])*sx, (t[1]+t[3]-q[1])*sy)]); f = sum(c.histogram()[41:])/max(1, c.width*c.height)
+                if .03 < f < .97: out.append(f'COVER  text {i} lies partly on picture {j}: move it off, or fully onto a plain part')
         def cross(p1, p2, p3, p4):
             o = lambda a, b, c: (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0])
             return o(p1, p2, p3)*o(p1, p2, p4) < -1 and o(p3, p4, p1)*o(p3, p4, p2) < -1

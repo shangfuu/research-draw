@@ -1,54 +1,13 @@
-"""3D pictures used by the two examples. Optional: the PNG files in art/ are already rendered.
+"""3D pictures used by the examples. Optional: the PNG files in art/ are already rendered.
 
-    blender -b -P art.py -- art photo hero view1 view2 view3 now fall lean stand
+    python3 ../scripts/scene.py art.py art photo hero tour view1 view2 view3 now fall lean stand
 
 Everything is modelled here, so the examples carry no third-party images.
 """
-import bpy, bmesh, math, os, random, sys
-from mathutils import Matrix, Vector, noise
+import os, math, random, bisect
+from scene import *
 
-args = sys.argv[sys.argv.index('--')+1:]; OUT = os.path.abspath(args[0]); SHOTS = args[1:]
-V = Vector; C = bpy.context; D = bpy.data
-
-
-def rgb(h): return tuple(((int(h[i:i+2], 16)/255+.055)/1.055)**2.4 if int(h[i:i+2], 16) > 10 else int(h[i:i+2], 16)/255/12.92 for i in (0, 2, 4)) + (1,)
-
-
-def mat(name, color, rough=.75, glow=0):
-    m = D.materials.get(name)
-    if m: return m
-    m = D.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; m.diffuse_color = rgb(color)
-    b.inputs['Base Color'].default_value = rgb(color); b.inputs['Roughness'].default_value = rough
-    if glow: b.inputs['Emission Color'].default_value = rgb(color); b.inputs['Emission Strength'].default_value = glow
-    return m
-
-
-def add(bm, m, smooth=False, bevel=0):
-    me = D.meshes.new('m'); bm.to_mesh(me); bm.free(); o = D.objects.new('o', me); C.collection.objects.link(o)
-    for x in (m if isinstance(m, (list, tuple)) else [m]): me.materials.append(x)
-    for p in me.polygons: p.use_smooth = smooth
-    if bevel: b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = 4; b.limit_method = 'ANGLE'
-    return o
-
-
-def cone(p, r1, r2, h, m, n=32, smooth=False, bevel=0, turn=0):
-    bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=n, radius1=r1, radius2=r2, depth=h)
-    o = add(bm, m, smooth, bevel); o.location = V(p)+V((0, 0, h/2)); o.rotation_euler.z = turn; return o
-
-
-def cube(p, s, m, bevel=.01, rot=(0, 0, 0)):
-    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=s, verts=bm.verts)
-    o = add(bm, m, False, bevel); o.location = p; o.rotation_euler = rot; return o
-
-
-def ball(p, r, m, sub=4, smooth=True, squash=1):
-    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r); bmesh.ops.scale(bm, vec=(1, 1, squash), verts=bm.verts)
-    o = add(bm, m, smooth); o.location = p; return o
-
-
-def rod(a, b, r, m, r2=None):
-    a, b = V(a), V(b); bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=40, radius1=r, radius2=r2 or r, depth=(b-a).length)
-    o = add(bm, m, True); o.location = (a+b)/2; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (b-a).to_track_quat('Z', 'Y'); return o
+OUT, SHOTS = ARGS[0], ARGS[1:]
 
 
 # ---------------------------------------------------------------- island
@@ -87,7 +46,6 @@ def island():
     h = z+1.8; cone((x, y, h), .29, .29, .06, dark, 40, bevel=.01); cone((x, y, h+.06), .13, .13, .26, lamp, 24, True)
     for k in range(8): a = k*math.pi/4; rod((x+.155*math.cos(a), y+.155*math.sin(a), h+.05), (x+.155*math.cos(a), y+.155*math.sin(a), h+.33), .012, dark)
     for k in range(16): a = k*math.pi/8; rod((x+.27*math.cos(a), y+.27*math.sin(a), h+.05), (x+.27*math.cos(a), y+.27*math.sin(a), h+.17), .008, dark)
-    bm = bmesh.new(); bmesh.ops.create_circle  # railing ring below
     bpy.ops.mesh.primitive_torus_add(location=(x, y, h+.17), major_radius=.27, minor_radius=.011); C.object.data.materials.append(dark)
     cone((x, y, h+.32), .235, .02, .24, red, 40, True); ball((x, y, h+.58), .035, dark)
     cube((x-.02, y-.315, z+.27), (.15, .05, .28), mat('door', '6A4532'), .01)
@@ -125,7 +83,7 @@ def splats(edge, soft=.5, n=150000, seed=2):
             a, b, c = (M @ me.vertices[i].co for i in t.vertices); ar = (b-a).cross(c-a).length/2
             col = me.materials[t.material_index].diffuse_color if me.materials else (1, 1, 1, 1)
             tot += ar; tris.append((tot, a, b, c, tuple(col)))
-    import bisect; cum = [t[0] for t in tris]; P = []; K = []; S = []; cam = C.scene.camera.matrix_world.to_quaternion(); rt = cam @ V((1, 0, 0))
+    cum = [t[0] for t in tris]; P = []; K = []; S = []; cam = C.scene.camera.matrix_world.to_quaternion(); rt = cam @ V((1, 0, 0))
     for _ in range(n):
         _, a, b, c, col = tris[bisect.bisect_left(cum, rnd.random()*tot)]; u, v = rnd.random(), rnd.random()
         if u+v > 1: u, v = 1-u, 1-v
@@ -149,6 +107,15 @@ def splats(edge, soft=.5, n=150000, seed=2):
         L = nt.links; L.new(g.outputs['Position'], dot.inputs[0]); L.new(g.outputs['Position'], nz.inputs['Vector']); L.new(nz.outputs[0], ma.inputs[0]); L.new(dot.outputs['Value'], ma.inputs[2]); L.new(ma.outputs[0], gt.inputs[0])
         L.new(gt.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(src, mx.inputs[2]); L.new(mx.outputs[0], out.inputs[0])
     ob = D.objects.new('pts', me); C.collection.objects.link(ob); md = ob.modifiers.new('g', 'NODES'); md.node_group = ng
+
+
+def cameras(shots, r=2.75, size=.3):
+    """Small coloured view cones on the side each picture is taken from."""
+    for name, col in shots:
+        eye, at = orbit(VIEW[name], r, 1.5, (0, 0, .42)); e, d = V(eye), (V(at)-V(eye)).normalized(); x = d.cross(V((0, 0, 1))).normalized(); y = x.cross(d)
+        q = [e+d*size*1.7+x*size*a+y*size*b for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; line = mat('line'+name, col, .5, .3)
+        mesh([*q, e], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (0, 1, 2, 3)], mat('cone'+name, col, .8, .3, alpha=.35)); ball(e, .05, line, 3)
+        for k in range(4): rod(e, q[k], .018, line); rod(q[k], q[(k+1) % 4], .018, line)
 
 
 # ---------------------------------------------------------------- robot
@@ -181,32 +148,14 @@ def robot(state):
     for s in (-1, 1): cube(hand+f*s*w-V((0, 0, .16)), (.05, .12, .3), dark, .012, (0, 0, yaw))
 
 
-# ---------------------------------------------------------------- camera, light, render
-def stage(eye, at, lens, size, sky=None, sun=(3.6, 'FFE2BD'), fill=.75, samples=96):
-    s = C.scene; cam = D.objects.new('cam', D.cameras.new('cam')); C.collection.objects.link(cam); cam.location = eye; cam.rotation_euler = (V(at)-V(eye)).to_track_quat('-Z', 'Y').to_euler(); cam.data.lens = lens; s.camera = cam; C.view_layer.update()
-    l = D.objects.new('sun', D.lights.new('sun', 'SUN')); C.collection.objects.link(l); l.data.energy = sun[0]; l.data.color = rgb(sun[1])[:3]; l.data.angle = .12; q = cam.rotation_euler.to_matrix() if sky == 'follow' else Matrix.Identity(3)
-    l.rotation_euler = V((.75, .55, -.8)).to_track_quat('-Z', 'Y').to_euler(); w = s.world or D.worlds.new('w'); s.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = rgb('CFE0F5'); bg.inputs[1].default_value = fill
-    s.render.engine = 'CYCLES'; p = C.preferences.addons['cycles'].preferences; p.compute_device_type = 'METAL'; p.get_devices(); [setattr(x, 'use', x.type == 'METAL') for x in p.devices]; s.cycles.device = 'GPU'
-    s.cycles.samples = samples; s.cycles.use_denoising = True; s.render.film_transparent = True; s.render.resolution_x, s.render.resolution_y = size; s.view_settings.view_transform = 'Standard'; s.view_settings.look = 'None'
-
-
-def reset():
-    for o in list(D.objects): D.objects.remove(o, do_unlink=True)
-    for x in list(D.materials): D.materials.remove(x)
-
-
-def orbit(deg, dist=9.4, h=3.1, at=(0, 0, .15)): a = math.radians(deg); return (at[0]+dist*math.sin(a), at[1]-dist*math.cos(a), h), at
-
-
-VIEW = dict(photo=8, hero=8, view1=-52, view2=62, view3=150)
-if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True); S = float(os.environ.get('SCALE', 1)); N = int(os.environ.get('SAMPLES', 128))
-    for shot in SHOTS:
-        reset(); name, _, extra = shot.partition(':')
-        if name in ('now', 'fall', 'lean', 'stand', 'move'):
-            robot(float(extra) if extra else name); stage((1.5, -7.2, 3.3), (-.08, -.05, .85), 54, (int(960*S), int(720*S)), samples=N, sun=(3.2, 'FFF0DC'), fill=.8)
-        else:                                   # hero:<edge>:<angle> or photo::<angle> for animation frames
-            e = [float(v or 0) for v in extra.split(':')] if extra else []; island(); ang = e[1] if len(e) > 1 else VIEW[name]
-            eye, at = orbit(ang, at=(0, 0, .42)); stage(eye, at, 59, (int(1000*S), int(1000*S)), samples=N)
-            if name == 'hero': splats(e[0] if e else .05)
-        C.scene.render.filepath = os.path.join(OUT, shot.replace(':', '_')+'.png'); bpy.ops.render.render(write_still=True)
+VIEW = dict(photo=8, hero=8, tour=8, view1=-52, view2=62, view3=150)
+for shot in SHOTS:
+    reset(); name, _, extra = shot.partition(':')
+    if name in ('now', 'fall', 'lean', 'stand', 'move'):
+        robot(float(extra) if extra else name); stage((1.5, -7.2, 3.3), (-.08, -.05, .85), 54, (960, 720), sun=(3.2, 'FFF0DC'), fill=.8)
+    else:                                   # hero:<edge>:<angle> or photo::<angle> for animation frames
+        e = [float(v or 0) for v in extra.split(':')] if extra else []; island()
+        stage(*orbit(e[1] if len(e) > 1 else VIEW[name], at=(0, 0, .42)), 53 if name == 'tour' else 59, sun=(3.6, 'FFE2BD'), fill=.75)
+        if name in ('hero', 'tour'): splats(e[0] if e else .05)
+        if name == 'tour': cameras([('view1', 'E5484D'), ('view2', '2F7FE0'), ('view3', '2E9E4F')])
+    shoot(os.path.join(OUT, shot.replace(':', '_')+'.png'))

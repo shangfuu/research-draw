@@ -1,6 +1,6 @@
 {
   "name": "research-draw",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Draw top-conference style method figures from a paper or code, and turn a rough research idea into a picture you can discuss. Outputs SVG and editable draw.io.",
   "author": {
     "name": "shangfuu"

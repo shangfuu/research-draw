@@ -21,6 +21,7 @@ Stay with the user's idea. Do not add modules to make it look more substantial, 
 
 ## 2. Choose the picture
 
+- **If the user asks for a teaser** or wants to discuss the problem rather than the method, follow [teasers](teaser.md) for that picture and put the numbered points on the method sketch.
 - **One main figure** that follows a single concrete example from input to output. Show what the example looks like after the key step.
 - **If the idea reacts to its input,** such as easy versus hard, follow one example per case through the same network. Give each case one colour from input to output and write what differs at the end, such as the number of layers run.
 - **Add a short "today" strip above or beside it** when the idea is a change to something familiar, so the difference is visible.
@@ -36,7 +37,7 @@ Use the composition, drawing language and line rules in sections 2 to 4 of [pape
 - **If the user named a step but not how it works,** draw it dashed and say in the point that the step is theirs and the method is open.
 - When the same undecided part appears twice, dash both and put the marker on one. Say in the point that it covers both.
 - Three to six markers. Rank by how much the answer changes the method, and leave small defaults for the notes. Number them in reading order.
-- An example input or output that you made up is illustrative. Say so in the caption.
+- An example input or output that you made up is illustrative. Say so in the caption. If it shows a physical scene, it can be [rendered in 3D](scene.md).
 
 ## 4. Write the discussion page
 
