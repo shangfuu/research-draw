@@ -117,7 +117,7 @@ class Figure:
         ls = s.split('\n')
         return max(sum(width(t, bold or b, italic or i) * size * (.72 if k else 1) for t, k, b, i, _ in runs(l)) for l in ls), size * 1.2 * len(ls)
 
-    def _text(self, x, y, w, h, s, size, bold, italic, align, color, rot):
+    def _text(self, node_id, x, y, w, h, s, size, bold, italic, align, color, rot):
         if rot: self.svg.append(f'<g transform="rotate(-90 {_f(x+w/2)} {_f(y+h/2)})">'); x, y, w, h = x+w/2-h/2, y+h/2-w/2, h, w
         lines, lh = s.split('\n'), size * 1.2
         tx = dict(center=x+w/2, left=x+2, right=x+w-2)[align]; anchor = dict(center='middle', left='start', right='end')[align]
@@ -127,7 +127,7 @@ class Figure:
             for t, k, b, i, c in runs(line):
                 want = {0: 0, 1: .22, -1: -.36}[k] * size
                 out += f'<tspan dy="{want-cur:.2f}"' + (f' font-size="{size*.72:.1f}"' if k else '') + (' font-weight="700"' if b else '') + (' font-style="italic"' if i else '') + (f' fill="{TINT[c]}"' if c else '') + f'>{esc(t)}</tspan>'; cur = want
-            self.svg.append(f'<text x="{_f(tx)}" y="{_f(y0+n*lh)}" text-anchor="{anchor}" font-size="{size}" fill="{color}"'
+            self.svg.append(f'<text data-node="{esc(str(node_id))}" x="{_f(tx)}" y="{_f(y0+n*lh)}" text-anchor="{anchor}" font-size="{size}" fill="{color}"'
                             + (' font-weight="700"' if bold else '') + (' font-style="italic"' if italic else '') + f' xml:space="preserve">{out}</text>')
         if rot: self.svg.append('</g>')
 
@@ -167,7 +167,7 @@ class Figure:
             + ('dashed=1;fixDash=1;dashPattern=7 5;' if dash else '') + ('shadow=1;' if shadow else ''))
         val = ''
         if s:
-            self._text(x, y, w, h, s, size, bold, italic, align, color, rot)
+            self._text(i, x, y, w, h, s, size, bold, italic, align, color, rot)
             tag = {1: 'sub', -1: 'sup'}
             def ht(t, k, b, i, c):
                 v = esc(t).replace('  ', ' \u00a0'); v = f'<{tag[k]} style="line-height:0">{v}</{tag[k]}>' if k else v

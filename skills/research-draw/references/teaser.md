@@ -75,6 +75,8 @@ Then look at the PNG:
 5. **Is it fair?** Go through section 3 once more against the source.
 6. Are marks, counts and labels right, and is any text on top of a picture's edge? Do SVG and draw.io agree?
 
+When the teaser uses manuscript terms, [check its labels](labels.md) against the same vocabulary as the method figure.
+
 ## 6. Deliver
 
 SVG, .drawio, PNG and the scripts. Give the one-sentence story, what is real and what is illustrative, the limits a reviewer would raise, and a caption that starts with the story. If the user says it is only so-so, change the story or the kind, not the spacing.

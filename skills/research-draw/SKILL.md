@@ -19,6 +19,8 @@ An idea sketch grows into a paper figure. When the open points are settled, keep
 
 A teaser and an architecture figure answer different questions: why care, and how it works. A teaser may show the one idea that changed, never the whole network. When the user asks for both, follow each guide separately and do not simplify one into the other.
 
+For every paper-backed drawing and revision, use the [paper label check](references/labels.md). Keep module names, notation and the identity of expanded stages consistent with the manuscript across figures.
+
 All jobs draw with [figlib](scripts/figlib.py), which writes an SVG with native text and an editable .drawio file from one Python script. Python 3 with Pillow is required. Match the language of labels to the user's paper or request.
 
 If the figure needs a picture of a physical scene, such as objects from several views, a robot or a crowded table, and no real image exists, read [3D scenes](references/scene.md). It uses Blender when it is installed and is optional.

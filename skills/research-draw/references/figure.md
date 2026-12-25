@@ -10,6 +10,8 @@ The target: a reader grasps the whole method in ten seconds, then finds a few we
 
 Read the source of truth: code and config if they exist, otherwise the method text. Note the order of operations, what is shared, frozen or training-only, and where losses attach. List every term of the key equations (weights, residuals, counts such as *K*) and every layer the text names for each new module; this list is checked again in step 6. If the source leaves wiring ambiguous, draw it neutrally and tell the user.
 
+Before drawing, build the [paper vocabulary and stage list](labels.md) and run its vocabulary check. Do not start the drawing script until it passes. Use the manuscript for published names and notation even if implementation identifiers differ. Flag conflicts between the text, table and code.
+
 Then write down:
 - **The problem and the message**, one sentence each. What goes in, what comes out, what is new?
 - **The one place that deserves detail.** Everything else is a single named block.
@@ -80,13 +82,14 @@ Open the PNG next to the figures you used for calibration:
 3. Read it as someone who has not read the paper. What is the problem, what is new? If that takes more than ten seconds, remove things.
 4. Trace every arrow against the facts. Does each start, end and mean something? Then tick off the list from step 1: every equation term and named layer is drawn or deliberately left to the caption, and drawn counts are right.
 5. Is any text cramped, tiny, or lost in a big box? Any dead area?
-6. Do SVG and draw.io agree?
+6. Collapse each expanded block back into its named stage. Compare the resulting stage sequence, counts, skip sources and auxiliary paths with step 1. Recheck after reflow or separation.
+7. Run [the label check](labels.md) on each final SVG/draw.io pair. Inspect mathematical typography in both renders. Resolve mismatches or state the exact outstanding labels and source conflict.
 
 Expect three or four rounds; the first draft is usually too detailed.
 
 ## 7. Deliver
 
-SVG, .drawio, PNG preview and the script. Say what was simplified (for the caption), what is inferred, and which images are real outputs and which are illustrative. Keep earlier versions.
+SVG, .drawio, PNG preview, the script and the reviewed paper vocabulary for later revisions. Say what was simplified (for the caption), what is inferred, and which images are real outputs and which are illustrative. Keep earlier versions.
 
 ## Published references
 

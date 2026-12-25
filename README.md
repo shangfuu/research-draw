@@ -54,6 +54,8 @@ Use the notation from the method section and show the new module in detail.
 
 The agent lists the terms and layers named in the source, draws one continuous flow, renders both formats and checks every arrow against the text. It tells you what it simplified and what it inferred. Check that list before you submit.
 
+The [paper label check](skills/research-draw/references/labels.md) verifies names and notation against a reviewed manuscript vocabulary and compares editable labels across SVG and draw.io. Reuse the vocabulary when revising a layout or drawing related figures.
+
 The style rules are in the [paper figure guide](skills/research-draw/references/figure.md). It links to published figures for comparison.
 
 ## Design a teaser
