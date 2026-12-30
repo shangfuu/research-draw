@@ -63,6 +63,20 @@ class FigureTest(unittest.TestCase):
         run = subprocess.run([sys.executable, str(script)], cwd=self.dir.name, check=True, capture_output=True, text=True)
         self.assertIn("0 warnings", run.stdout)
 
+    def test_2d_method_example_builds_without_warnings(self):
+        script = SKILL / "examples" / "figure_nsa.py"
+        run = subprocess.run([sys.executable, str(script)], cwd=self.dir.name, check=True, capture_output=True, text=True)
+        self.assertIn("0 warnings", run.stdout)
+        root = ET.parse(Path(self.dir.name) / "figure_nsa.svg").getroot()
+        self.assertIn("Token Compression", "".join(root.itertext()))
+
+    def test_2d_teaser_example_builds_without_warnings(self):
+        script = SKILL / "examples" / "teaser_searchr1.py"
+        run = subprocess.run([sys.executable, str(script)], cwd=self.dir.name, check=True, capture_output=True, text=True)
+        self.assertIn("0 warnings", run.stdout)
+        root = ET.parse(Path(self.dir.name) / "teaser_searchr1.svg").getroot()
+        self.assertIn("Search-R1", "".join(root.itertext()))
+
     def test_text_partly_on_a_cut_out_picture_is_reported(self):
         from PIL import Image
         from figlib import png

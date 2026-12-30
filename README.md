@@ -52,6 +52,10 @@ Draw the main architecture figure for this Overleaf project.
 Use the notation from the method section and show the new module in detail.
 ```
 
+![A pure 2D method figure for Native Sparse Attention (NSA): the KV cache splits into token compression, block selection and sliding window branches, combined by a learned gate beside the resulting 2D causal sparsity pattern](skills/research-draw/examples/figure_nsa.png)
+
+No 3D is required: for language, architecture and pipeline papers, the agent draws pure 2D figures with aligned token strips, attention maps and the paper's notation.
+
 The agent lists the terms and layers named in the source, draws one continuous flow, renders both formats and checks every arrow against the text. It tells you what it simplified and what it inferred. Check that list before you submit.
 
 The [paper label check](skills/research-draw/references/labels.md) verifies names and notation against a reviewed manuscript vocabulary and compares editable labels across SVG and draw.io. Reuse the vocabulary when revising a layout or drawing related figures.
@@ -61,17 +65,17 @@ The style rules are in the [paper figure guide](skills/research-draw/references/
 ## Design a teaser
 
 ```text
-Make a teaser for this paper: one photo becomes a scene
-you can look at from any side.
+Make a teaser that shows why this method matters:
+compare the usual approach against ours side by side.
 ```
-
-![A teaser for the method above: one photo becomes a lighthouse island with three coloured cameras around it, next to what each camera sees](skills/research-draw/examples/teaser.png)
-
-When the result speaks for itself, it fills the figure. This one is for the same method as the architecture figure at the top: no modules and one arrow.
 
 When the new part is a better way of doing something, the teaser puts the usual way and yours side by side:
 
 ![A contrast teaser: a robot that acts at once knocks the tower over; one that imagines three futures first picks the one where the tower stands](skills/research-draw/examples/teaser_contrast.png)
+
+Without 3D, the same contrast works with flat 2D illustrations, real text examples and measured numbers:
+
+![A 2D contrast teaser for Search-R1: standard RAG above retrieves once and misses the second hop; Search-R1 below interleaves thinking and multi-turn search with RL, carrying the discovered clue into a follow-up query, with measured QA scores](skills/research-draw/examples/teaser_searchr1.png)
 
 Both leave the full network to the architecture figure. The rules are in the [teaser guide](skills/research-draw/references/teaser.md).
 
@@ -101,7 +105,9 @@ Run `python3 -m unittest discover -s tests` from the repository root to test a l
 
 ## About the examples
 
-The methods are made up. Their pictures are rendered from [one Blender script](skills/research-draw/examples/art.py), and the finished images are included, so you do not need Blender.
+The 3D island and robot methods are made up; their pictures are rendered from [one Blender script](skills/research-draw/examples/art.py), and the finished images are included, so you do not need Blender.
+
+The 2D examples — a method figure for [Native Sparse Attention (NSA)](https://arxiv.org/abs/2502.11089) ([script](skills/research-draw/examples/figure_nsa.py)) and a teaser for [Search-R1](https://arxiv.org/abs/2503.09516) ([script](skills/research-draw/examples/teaser_searchr1.py), with flat SVG icons from [art_searchr1.py](skills/research-draw/examples/art_searchr1.py)) — are drawn from the papers' text using only 2D shapes and flat illustrations.
 
 ## License
 
